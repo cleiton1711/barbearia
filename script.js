@@ -1,0 +1,3 @@
+const menu=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav');menu.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{document.querySelector('#serviceSelect').value=link.dataset.service}));
+document.querySelector('#bookingForm').addEventListener('submit',e=>{e.preventDefault();const data=new FormData(e.currentTarget);const text=`Fala! Meu nome é ${data.get('nome')}. Gostaria de agendar ${data.get('servico')}. ${data.get('mensagem')||''}`;window.open(`https://wa.me/5511999999999?text=${encodeURIComponent(text)}`,'_blank')});
